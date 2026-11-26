@@ -30,6 +30,7 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 ## Bonus prizes
 
 - [ ] Best Demo: top 10% overall and top Presentation score. Needs an end-to-end demo that is clear and memorable.
+- [ ] Best Ghost of Kiroween Past: on the Submission Form, confirm registration for Kiroween 2025 (Rules.md). The video mentions the carry-over in narration (`s04b-heritage`); the README and Assets.md disclose it.
 - [ ] Bonus Blog Prize: public post on a third-party blog platform, published during the Submission Period, stating it was written as part of the Kiroween 2026 hackathon. Submit the URL.
 - [ ] Social Blitz: post starting with `#KiroweenHackathon26`, with the favorite thing about Kiro and how it changed the approach to development. Submit the link.
 
@@ -42,6 +43,17 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 | Design | Complete, polished, intentional product | Platinum Retro Gothic UI, diagnostic sheet |
 | Innovation/Idea | Novel concept | Resurrecting "What's Keeping Me?"-style tools for modern macOS |
 | Presentation | End-to-end demo, clear pitch | [demo-script.md](demo-script.md) |
+
+## Guide to-do (from [Hackathon/HowToStandOut.md](Hackathon/HowToStandOut.md))
+- [x] Demo script reworked: product on screen by about 5 s, old-way and heritage beats cut, one strong example (2026-11-26, [demo-script.md](demo-script.md)).
+- [x] Two on-screen Kiro scenes in the video plan (spec line, hook block, property test), using captured output.
+- [x] Devpost description drafted with Kiro features named and a "Built With" list ([DevpostSubmission.md](DevpostSubmission.md)).
+- [x] README "Beyond the hackathon" section.
+- [ ] Record the voice-over from [../demo/NARRATION.md](../demo/NARRATION.md), render, upload to YouTube (public, under 3:00), and paste the link.
+- [ ] Optional: replace the Kiro terminal replays with a live screen recording in Kiro IDE.
+- [ ] Run the 30-second test on the final Devpost page.
+- [ ] Request Kiro credits if needed: closes Tue, Dec 1, 12:00 PM PT.
+- [ ] Re-scan the repo for keys and secrets right before submitting.
 
 ## Known gaps
 

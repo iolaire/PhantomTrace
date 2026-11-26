@@ -1,0 +1,7 @@
+Iolaire McFadden, after a remarkable 25-year career in the commercial real estate data industry, entered early retirement in 2024. Throughout his tenure, he held esteemed positions such as Director of Data Science and Quantitative Quality Assurance Director. His contributions were pivotal in developing analytic time series methodologies and datasets across various sectors, including office, industrial, retail, and multifamily analytics. He also played a crucial role in building rating systems and producing market reports for over 15 years, covering the US and Canada. Remarkably, he pursued a technical career without formal computer engineering education. His expertise spanned database technologies like dBase, FoxPro, Microsoft SQL Server, and he concluded his career working with modern data lake data platforms such as Snowflake. 
+
+In his leisure time, he and his wife, Susan, embark on travels together. They are dedicated long-term volunteers at local charity events, theaters, and the Arlington Food Assistance Center. 
+
+As time permits, he now dedicates 6-8 hours daily to utilizing AI-assisted coding tools to develop web applications that address his personal interests, such as Vedfolnir, a tool designed to assist in the creation of accessible content for the non-commercial Fediverse.
+
+Iolaire is delighted to retire and is not interested in working.

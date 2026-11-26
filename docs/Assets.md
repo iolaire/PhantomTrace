@@ -9,8 +9,9 @@ All owner-supplied facts were recorded by 2026-11-12. These are owner statements
 ### How they were made
 
 - All look-and-feel images were generated with Google Gemini (image generation).
-- The prompts adapt the prompt system from the owner's 2025 entry, West of House: a dark-fantasy woodcut pen-and-ink style with crosshatching, applied to a Mac OS 9 / System 7 Platinum window, an app icon, and a cloaked ghost mascot with a violet aura and an amber lantern.
-- The prompt text was drafted with an AI assistant. Only the style direction was reused. Owner statement, 2026-11-12: the only thing carried over from West of House (the 2025 entry) is an AI image prompt. That prompt was run fresh on Gemini to generate new art files for PhantomTrace. No old art files, code, or other West of House assets were used, and none are in this repository.
+- The prompts adapt the prompt system from the owner's 2025 entry, West of Haunted House: a dark-fantasy woodcut pen-and-ink style with crosshatching, applied to a Mac OS 9 / System 7 Platinum window, an app icon, and a cloaked ghost mascot with a violet aura and an amber lantern.
+- Owner statement, 2026-11-26: the look and feel, including the diagnostic portal, shackled volume with padlocks, and shattered chains and portcullis, was carried over from West of Haunted House through the image prompts. The images and all the code are new for this entry. The demo video says this in narration (scene `s04b-heritage`), for the Best Ghost of Kiroween Past Bonus Prize.
+- The prompt text was drafted with an AI assistant. Only the style direction was reused. Owner statement, 2026-11-12: the only thing carried over from West of Haunted House (the 2025 entry) is an AI image prompt. That prompt was run fresh on Gemini to generate new art files for PhantomTrace. No old art files, code, or other West of Haunted House assets were used, and none are in this repository.
 - Prompt templates used (the scene variables changed per image):
   - Diagnostic window scene: Platinum dialog window artifact, gothic border of SCSI cables, chains and skulls, bitmap-style title banner, 1-bit dithered crosshatched illustration, small cloaked ghost with violet aura and amber lantern. Scenes: `CANNOT PUT AWAY` (chained drive and floppy), `PHANTOM TRACE` (CRT as x-ray portal), `VOLUME RELEASED` (broken chains, open portcullis).
   - App icon / badge: circular or squircle emblem, same style, with a text-free minimal variant for small sizes.
@@ -93,7 +94,7 @@ Runtime third-party dependencies: none (see [ProjectLog.md](ProjectLog.md), Tool
 
 ## Open items before submission
 
-- [x] Fill in each **To confirm** field above (closed 2026-11-12): provenance, author, and license statement; West of House check (prompt reused fresh on Gemini, no old files); generation date 2026-11-11; Gemini 3.8 Flash on the owner's Google AI Pro account; no terms limiting use of the art.
+- [x] Fill in each **To confirm** field above (closed 2026-11-12): provenance, author, and license statement; West of Haunted House check (prompt reused fresh on Gemini, no old files); generation date 2026-11-11; Gemini 3.8 Flash on the owner's Google AI Pro account; no terms limiting use of the art.
 - [x] Read and record Google's current terms for Gemini output (done 2026-11-11, see Terms). Owner confirmed on 2026-11-12 that no service-specific terms limit use.
 - [x] Do a side-by-side check of the ghost against the official Kiro ghost and record the result (owner's check 2026-11-11: OK / distinct, owner-supplied; repo search found no Kiro logo or ghost artwork in bundled resources or packaging, see Ghost mascot).
 - [x] Title font: owner chose the system font fallback; nothing bundled (task 19.3).

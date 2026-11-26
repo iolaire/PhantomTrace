@@ -24,6 +24,18 @@ lines.push(
     `${totalTarget} s planned on screen. The contest limit is 180 s; this project warns above ${config.maxTotalSeconds} s.`,
 );
 lines.push('');
+lines.push('## Full script (read aloud)');
+lines.push('');
+lines.push('The whole narration in order, ready to read. Each block is one recording, one file. Text in brackets is a cue for you and is not spoken.');
+lines.push('Spelling is natural here ("ID"). The text in `scenes.json` spells hard words phonetically for the machine voice ("I D").');
+lines.push('');
+for (const {scene, index} of rows) {
+  const spoken = scene.narration.replace(/\bI D\b/g, 'ID').replace(/\bO S\b/g, 'OS');
+  lines.push(`**${index + 1}. ${scene.title}** [\`${scene.id}.wav\`, about ${scene.targetSec} s]`);
+  lines.push('');
+  lines.push(spoken);
+  lines.push('');
+}
 lines.push('## How to change the words and record your own voice');
 lines.push('');
 lines.push('1. Edit `narration` for a scene in `demo/scenes.json`. Spell hard words the way they sound ("I D" for ID).');
@@ -55,7 +67,9 @@ for (const {scene, index, words} of rows) {
         ? 'screen recording (clip)'
         : scene.visual === 'terminal'
           ? 'terminal replay'
-          : 'title card';
+          : scene.visual === 'about'
+            ? 'about-me card'
+            : 'title card';
   lines.push(`| ${index + 1} | \`${scene.id}\` | ${scene.targetSec} | ${words} | ${visual} |`);
 }
 lines.push('');
@@ -79,8 +93,8 @@ for (const {scene, index, words, readSec} of rows) {
 }
 lines.push('## Honest-claims check');
 lines.push('');
-lines.push('Say only what the video shows. The Kiro scene says hooks "check" things before commits, because the hook');
-lines.push('output was not captured (see `docs/KiroUsage.md`). If you add a claim, add its proof to the repo first.');
+lines.push('Say only what the video shows. The Kiro scenes replay captured output (the `project-log-check` hook block and a real');
+lines.push('`swift test` run, both recorded in `docs/KiroUsage.md`), and say so on screen. If you add a claim, add its proof to the repo first.');
 lines.push('');
 
 writeFileSync(path.join(root, 'NARRATION.md'), lines.join('\n'));

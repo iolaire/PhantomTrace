@@ -15,7 +15,7 @@ The demo runs on macOS (Finder, the Quick Action, the PhantomTrace app). The cli
 | Required | `s03-trigger` | Right-click the drive in Finder, Quick Actions, Why Can't I Eject? Stop when the PhantomTrace window opens. | 10 to 12 s |
 | Required | `s06-egress` | Terminal and PhantomTrace side by side. Choose Egress Shells, Proceed, confirm. The Terminal prompt goes to `~` and the lock list updates. | 12 to 15 s |
 | Required | `s09-handoff` | Press Eject. The green VOLUME RELEASED window shows, and the drive leaves Finder. | 10 to 12 s |
-| Optional | `s01-problem` | Open the drive's Finder window, right-click the drive in the sidebar, Eject. Let Finder's refusal dialog (it names no program and offers only Force Eject) sit for 3 s, then Cancel. | 10 to 12 s |
+| Unused (cut from the video 2026-11-26) | `s01-problem` | Open the drive's Finder window, right-click the drive in the sidebar, Eject. Let Finder's refusal dialog (it names no program and offers only Force Eject) sit for 3 s, then Cancel. | 10 to 12 s |
 | Optional | `s04-reveal` | The lock list opens. Slowly point at each row. | 10 to 15 s |
 | Optional | `s05-safety` | Choose a stage, press Proceed. Stop on the plan preview. | 8 to 12 s |
 | Optional | `s07-graceful` | Graceful Request, Proceed, confirm. Let the rescan finish. | 10 to 15 s |

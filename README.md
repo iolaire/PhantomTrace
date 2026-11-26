@@ -10,6 +10,11 @@ PhantomTrace is built for the Kiroween **Resurrection** category. See [docs/Proj
 
 When an external drive, USB stick, or disk image (`.dmg`) fails to unmount, Finder shows a generic error without naming the responsible application. Users end up running `lsof`, `fuser`, and `kill -9` by hand, or pulling the cable and risking filesystem corruption.
 
+## Why this exists
+Finder says a program may be using the drive, but it does not say which one or how to free it. This hits developers hardest. With several terminals, shells and coding agents open, it is hard to know which one is holding the USB drive, and nobody wants to close all their work just to eject it. PhantomTrace was built to answer that question and to release the drive without losing work.
+
+![Finder: the disk wasn't ejected because one or more programs may be using it](docs/screenshots/finder-eject-fails.png)
+
 PhantomTrace shows what is blocking the volume and tells these cases apart:
 
 - **Background system daemons:** Spotlight indexing (`mds`, `mdworker_shared`) and QuickLook satellites.
@@ -149,13 +154,27 @@ xcrun stapler staple build/PhantomTrace.app
 
 See [docs/KiroUsage.md](docs/KiroUsage.md) for how each Kiro feature was used.
 
+## Beyond the hackathon
+PhantomTrace is meant to stay useful after the judging ends:
+- It is MIT licensed, has zero runtime dependencies, and makes no network connections.
+- The `phantomtrace` CLI is read-only and scriptable, so it works in shell scripts and over SSH without the app.
+- The Core library has no AppKit code, so the parser, classifier and safety policy can be reused or extended.
+- Property tests and the safety rules in `.kiro/steering/` document how it stays safe, for anyone who wants to contribute.
+Not done yet: notarization (so a downloaded build opens without a Gatekeeper warning) and VoiceOver and Reduce Motion testing.
+## About the author
+Iolaire McFadden spent 25 years in commercial real estate data (Director of Data Science, Quantitative Quality Assurance Director), retired in 2024, and now builds apps with AI-assisted coding tools. PhantomTrace is the fifth hackathon entry. Earlier entries:
+- [West of Haunted House](https://devpost.com/software/west-of-haunted-house), Kiroween 2025 (the look and feel here carries over from its image prompts; see the prior work disclosure below)
+- [Vedfolnir](https://devpost.com/software/alt-text-bot-h6rn48), Code with Kiro 2025
+- [Vedfolnir: Serverless AI & Human-Reviewed Fediverse Alt Text](https://devpost.com/software/serverless-vedfolnir), AWS AI Agent Global Hackathon 2025
+- [Eyga](https://github.com/iolaire/Eyga), Dynamous Kiro Hackathon 2026
 ## Hackathon submission
 
 - Category: Resurrection. Hackathon: Kiroween 2026.
 - [Submission checklist](docs/SubmissionChecklist.md)
 - [Demo script](docs/demo-script.md)
+- [Devpost text draft](docs/DevpostSubmission.md)
 - Pre-existing code: none. The project was created during the Submission Period.
-- Prior work disclosure: the only carry-over from the owner's 2025 Kiroween entry, West of House, is the idea of an image-prompt style (dark-fantasy woodcut pen-and-ink with crosshatching). That prompt was run fresh on Google Gemini to generate new art for this project. No West of House code, image files, or other assets are in this repository. See [docs/Assets.md](docs/Assets.md).
+- Prior work disclosure: the only carry-over from the owner's 2025 Kiroween entry, West of Haunted House, is the look and feel, carried over through the image prompts (dark-fantasy woodcut pen-and-ink with crosshatching), including the prompts behind the diagnostic portal, the shackled volume with padlocks, and the shattered chains and portcullis. Those prompts were run fresh on Google Gemini to generate new images for this project. The images and all the code are new for this entry. No West of Haunted House code, image files, or other assets are in this repository. See [docs/Assets.md](docs/Assets.md).
 - Runtime dependencies: none. swift-property-based and SwiftLint are development tools only.
 
 ## Documentation

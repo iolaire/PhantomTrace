@@ -13,24 +13,26 @@ Use a throwaway disk image, never a real drive.
 3. Install the Quick Action (`Scripts/install-quick-action.sh`), enable it under Quick Actions > Customize in Finder, and confirm Terminal automation permission is granted.
 4. Close notifications, set a clean Desktop, and hide unrelated windows. No third-party trademarks, music, or copyrighted material in frame.
 
-## Timeline (target 170 seconds)
-
-| Time | Beat | On screen | Narration idea |
+## Timeline (placeholder-voice draft: about 123 s, limit 180 s)
+Reworked on 2026-11-26 against [Hackathon/HowToStandOut.md](Hackathon/HowToStandOut.md): the product is on screen working by about second 5, the old-way and heritage beats are cut (team story belongs in the written description), and Kiro gets two on-screen scenes. The exact words to record are in [demo/NARRATION.md](../demo/NARRATION.md), generated from `demo/scenes.json`.
+| Scene | Beat | On screen | Narration idea |
 |---|---|---|---|
-| 0:00 to 0:06 (new scene `s00-intro`) | Opening image | Frame 0 is already the finished poster (yellow ghost, "PhantomTrace", "Why can't I eject?"); a colored glitch settles and embers rise. Never blank | "Why won't this drive eject? Meet PhantomTrace." |
-| 0:00 to 0:15 | The problem | Finder: try to eject DemoDrive, see "The disk wasn't ejected because one or more programs may be using it" | "Finder tells you something is using the disk. It never says what." |
-| 0:15 to 0:30 | The old way | Terminal with `lsof` output scrolling | "Today that means lsof, guesswork, and sometimes pulling the cable." |
-| 0:30 to 0:45 | The trigger | Right-click the volume, Quick Actions, "Why Can't I Eject?" | "PhantomTrace starts from Finder, no menu-bar widget." |
-| 0:45 to 1:10 | Reveal | Diagnostic Sheet: haunting ghost, table with process name, pid, user, lock category, path | "An idle zsh sitting in the volume, and an app holding a file open." |
-| 1:10 to 1:28 (new scene `s04b-heritage`, 17 s; shorten others to stay under 180 s) | Heritage | The Cannot Put Away window with the style callout | "The look carries over from my 2025 entry, West of House, a spooky retelling of the classic text game Zork. The art was made fresh for this project." |
-| 1:10 to 1:25 | Safety | Plan preview with skipped locks and reasons; a protected or other-user process shown read-only | "Nothing runs until you choose it, and protected processes are never touched." |
-| 1:25 to 1:45 | Stage 1 | Egress Shells: the Terminal prompt returns to home, session alive | "The shell moves out without being killed." |
-| 1:45 to 2:10 | Stage 2 | Graceful Request: app quits politely; table rescans | "Ask politely first. It rescans after every stage." |
-| 2:10 to 2:25 | Stage 3 (only if needed) | Banish Locks confirmation listing name and pid | "A last resort, with an explicit confirmation." |
-| 2:25 to 2:45 | Clean handoff | Clean Handoff: ghost turns "VOLUME RELEASED", volume disappears from Finder | "Zero locks, then a normal unmount." |
-| 2:45 to 2:55 | Close | Title card: PhantomTrace, Resurrection category, built with Kiro | "Resurrecting What's Keeping Me? for modern macOS." |
-
-Keep 10 seconds of slack. If a beat runs long, cut the old-way beat first.
+| `s00-intro` (4 s) | Opening image | The finished poster: yellow ghost, "PhantomTrace", "Why can't I eject?" | "Finder will not say what is holding this drive. PhantomTrace will." |
+| `s01-finder-fails` (6 s) | The problem | Finder's own failure dialog (`finder-eject-fails.png`) | "Finder says a program is using this drive. It never says which one, or how to free it." |
+| `s03-trigger` (8 s) | The trigger, product working | Right-click the volume, Quick Actions, "Why Can't I Eject?", the window opens | "Right-click the stuck drive... the ghost appears." |
+| `s04-reveal` (12 s) | Reveal | Lock list: process name, pid, user, category, path | "With terminals and agents open, you cannot guess what holds the drive. It names every process." |
+| `s04b-heritage` (11 s) | Ghost of Kiroween past | The Cannot Put Away window | "The look carries over from my 2025 entry, West of Haunted House, through the image prompts. The images and all the code are new." |
+| `s05-safety` (10 s) | Safety | Plan preview with skipped locks and reasons | "Nothing runs until you choose it." |
+| `s06-egress` (10 s) | Stage 1 | Terminal prompt returns to `~`, shell alive | "The idle shell goes home, so you keep your work." |
+| `s07-graceful` (9 s) | Stage 2 | App quits, table rescans | "Rescan after every stage." |
+| `s08-banish` (8 s) | Stage 3, quick | Banish confirmation, default Cancel | "A last resort, with confirmation." |
+| `s09-handoff` (8 s) | Clean Handoff | VOLUME RELEASED, volume leaves Finder | "Zero locks, then a normal unmount." |
+| `s10-kiro` (14 s) | Kiro: spec, steering, hook | `.kiro` listing, the Protected_Volume spec line, a captured hook block (replayed, labelled) | "A spec defined what a protected volume is... hooks block a commit." |
+| `s10b-kiro-tests` (12 s) | Kiro: property test | A real `swift test` run of the protected-volume property tests | "A property test found a real bug: /private/var/vm." |
+| `s11a-about` (12 s) | About me | Photo, short bio, list of five hackathon entries (from `docs/iolaire About.md` and `docs/iolaire Hackathons.md`) | "I'm Iolaire McFadden... PhantomTrace is my fifth hackathon entry." |
+| `s11-close` (8 s) | Close | Title card, Resurrection category | "Resurrecting What's Keeping Me for modern macOS." |
+Cut from the video on purpose: `s02-old-way` (lsof replay) and the recorded `s01-problem` clip (replaced by the Finder dialog still in `s01-finder-fails`). `s04b-heritage` stays, short, for the Best Ghost of Kiroween Past prize. Cut clips and stills stay in the repo.
+The draft has a lot of slack. Your own voice will run longer than the machine voice, so check the total after recording. Prefer cutting words to adding scenes: judges watch many videos.
 
 ## Permissions for recording and screenshots
 
@@ -51,11 +53,11 @@ The video is built from the `demo/` project, one scene per beat of the timeline 
 3. Record your voice per scene into `demo/public/audio/<scene-id>.wav`.
 4. `cd demo && npm install && npm run studio`, then `npm run render`.
 
-Status (2026-11-13): five clips are recorded (`s01-problem`, `s03-trigger`, `s06-egress`, `s07-graceful`, `s09-handoff`), the narration text is matched to them, and a 103 s draft renders with machine-voice placeholders. Your own voice-over is not recorded yet.
+Status (2026-11-26): five clips are recorded (`s01-problem` is no longer used; `s03-trigger`, `s06-egress`, `s07-graceful`, `s09-handoff` are), the narration text is matched to them, and a 93 s draft plays with machine-voice placeholders. Your own voice-over is not recorded yet; read it from `demo/NARRATION.md`.
 
 ## Mention Kiro (judging)
 
-One quick cutaway (5 to 10 seconds, inside the budget) showing `.kiro/specs`, `.kiro/steering`, `.kiro/hooks`, and a passing property-test run, with a line on how specs and hooks shaped the build. Evidence belongs in [KiroUsage.md](KiroUsage.md).
+Two scenes (`s10-kiro`, `s10b-kiro-tests`, about 26 seconds) show `.kiro`, a spec line, a hook block, and a property-test run, with a line on how each shaped the build. The terminal text is replayed from real captured output and labelled as such. Optional upgrade: record the same thing live in Kiro IDE. Evidence belongs in [KiroUsage.md](KiroUsage.md).
 
 ## Fallbacks and checks
 

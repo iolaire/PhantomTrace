@@ -10,6 +10,8 @@
 | [ManualQA.md](ManualQA.md) | Manual QA checklist: bundle, entry points, windows, accessibility, CLI, provisional behaviors | A UI state, entry point, or provisional behavior changes |
 | [CliCapture.md](CliCapture.md) | Captured output of the read-only CLI against a throwaway disk image | The CLI output format or the demo setup changes |
 | [demo-script.md](demo-script.md) | Plan for the under-3-minute demo video | The app flow changes |
+| [DevpostSubmission.md](DevpostSubmission.md) | Draft text for the Devpost form | The pitch or features change |
+| [Hackathon/HowToStandOut.md](Hackathon/HowToStandOut.md) | Devpost guide to scoring better | Never (source copy) |
 | [LookAndFeel/README.md](LookAndFeel/README.md) | Visual design reference art and notes | New art or UI direction |
 | [Assets.md](Assets.md) | Provenance and license of images and fonts | An asset is added, replaced, or bundled |
 | [Hackathon/Rules.md](Hackathon/Rules.md), [Hackathon/Faq.md](Hackathon/Faq.md) | Official rules and FAQ (reference only, do not edit) | Never |

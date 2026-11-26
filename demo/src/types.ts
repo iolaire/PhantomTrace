@@ -5,9 +5,10 @@ export type Callout = {text: string; atSec: number};
 export type SceneDef = {
   id: string;
   title: string;
-  visual: 'still' | 'clip' | 'terminal' | 'title' | 'intro';
+  visual: 'still' | 'clip' | 'terminal' | 'title' | 'intro' | 'about';
   still?: string;
   terminal?: {title: string; lines: TerminalLine[]};
+  about?: {name: string; photo: string; lines: string[]; heading: string; entries: {event: string; project: string}[]};
   titleCard?: {headline: string; sub: string; foot: string};
   narration: string;
   targetSec: number;

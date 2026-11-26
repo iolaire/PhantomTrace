@@ -19,6 +19,11 @@ for (const file of ['ghost-looking-left-yellow.png']) {
   else console.warn(`warning: opening art ${file} not found in docs/LookAndFeel/use`);
 }
 
+// Photo for the about slide, from docs/ (copied to git-ignored public/art/).
+const photoFrom = path.resolve(root, '..', 'docs', 'iolaire Profile image.jpeg');
+if (existsSync(photoFrom)) copyFileSync(photoFrom, path.join(artTarget, 'iolaire-profile.jpeg'));
+else console.warn('warning: about-slide photo docs/iolaire Profile image.jpeg not found');
+
 const manifest = {};
 let total = 0;
 const pad = 0.6; // seconds of air after the voice

@@ -1,5 +1,6 @@
 import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio, Video} from '@remotion/media';
+import {AboutCard} from '../components/AboutCard';
 import {Callouts} from '../components/Callouts';
 import {Intro} from '../components/Intro';
 import {Captions} from '../components/Captions';
@@ -40,6 +41,8 @@ export const SceneView = ({scene, showCaptions, showCallouts}: Props) => {
   let visual;
   if (scene.visual === 'terminal' && scene.terminal) {
     visual = <TerminalView title={scene.terminal.title} lines={scene.terminal.lines} />;
+  } else if (scene.visual === 'about' && scene.about) {
+    visual = <AboutCard {...scene.about} />;
   } else if (scene.visual === 'intro' && scene.titleCard) {
     visual = <Intro {...scene.titleCard} />;
   } else if (scene.visual === 'title' && scene.titleCard) {

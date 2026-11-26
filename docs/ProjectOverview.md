@@ -8,6 +8,8 @@
 
 When external drives, USB sticks, or disk images (`.dmg`) fail to unmount on macOS, Finder displays a generic error dialog without identifying the responsible application. Users are typically forced to resort to manual terminal commands (`lsof`, `fuser`, `kill -9`) or pull the physical cable at the risk of filesystem corruption.
 
+**Why it matters for developers.** With several terminals, shells and coding agents open, it is hard to know which one is holding the USB drive, and nobody wants to close all their work just to eject it. PhantomTrace was built to answer that question and to release the drive without losing work.
+
 **PhantomTrace** gives users instant visibility into the mount blocker, differentiating between:
 
 * **Background System Daemons:** Spotlight indexing (`mds`, `mdworker_shared`) and QuickLook satellites.
