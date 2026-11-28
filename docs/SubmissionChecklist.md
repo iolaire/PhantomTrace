@@ -14,7 +14,7 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 - [x] Repository holds all source, assets, and instructions needed to run the app (see README Build section). Checked 2026-11-13: `swift build`, `swiftlint --strict`, and `swift test` (259 tests) pass on macOS 27.2.1 from a clean tree; screenshots are tracked.
 - [x] Working app installable and runnable on the target platform: macOS 27.2.1 (build 26B131). Checked 2026-11-14: the README build path (`Scripts/make-app.sh`, `open build/PhantomTrace.app`, `Scripts/install-quick-action.sh`) produces an app that the screenshot and demo-clip runs on 2026-11-13 drove through the full flow (see [ManualQA.md](ManualQA.md) pass record), plus the owner's manual pass of 2026-11-12. `codesign --verify --strict` passes. The app is ad-hoc signed and not notarized, so it is built from source on the judge's Mac and is not quarantined; a downloaded copy would be blocked by Gatekeeper (`spctl` rejects it), and that case is untested and not offered.
 - [ ] Demo video under 3 minutes, public on YouTube, showing the app running on a Mac.
-- [ ] Video has no third-party trademarks or copyrighted music or material without permission.
+- [x] Video has no third-party trademarks or copyrighted music or material without permission. Owner confirmed 2026-11-28: no music; voice-over only.
 - [x] All submission materials in English. Checked 2026-11-13 for the repo docs; the Devpost text and video still need the same check.
 - [x] Third-party SDKs, APIs, and data used within their licenses (current runtime dependencies: none). Checked 2026-11-13: `Package.swift` has only the test-only `swift-property-based`; art provenance is in [Assets.md](Assets.md).
 
