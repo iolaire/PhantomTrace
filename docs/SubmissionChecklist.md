@@ -22,8 +22,8 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 
 - [ ] Text description of features and functionality (start from [ProjectOverview.md](ProjectOverview.md)).
 - [ ] URL to the functional app, plus testing instructions for judges (README Build and Run sections).
-- [ ] YouTube video link.
-- [ ] GitHub repository URL.
+- [x] YouTube video link: <https://youtu.be/P3He7COqWzA> (given by the owner 2026-11-28; public visibility and playback not checked from here).
+- [x] GitHub repository URL: <https://github.com/iolaire/PhantomTrace> (same as the checked repository above).
 - [ ] Category and bonus categories selected.
 - [ ] Kiro usage write-up (see [KiroUsage.md](KiroUsage.md)).
 
@@ -49,7 +49,7 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 - [x] Two on-screen Kiro scenes in the video plan (spec line, hook block, property test), using captured output.
 - [x] Devpost description drafted with Kiro features named and a "Built With" list ([DevpostSubmission.md](DevpostSubmission.md)).
 - [x] README "Beyond the hackathon" section.
-- [ ] Record the voice-over from [../demo/NARRATION.md](../demo/NARRATION.md), render, upload to YouTube (public, under 3:00), and paste the link.
+- [x] Voice-over recorded, video rendered (about 161 s) and uploaded to YouTube: <https://youtu.be/P3He7COqWzA>. Still to confirm: the video is public.
 - [ ] Optional: replace the Kiro terminal replays with a live screen recording in Kiro IDE.
 - [ ] Run the 30-second test on the final Devpost page.
 - [ ] Request Kiro credits if needed: closes Tue, Dec 1, 12:00 PM PT.

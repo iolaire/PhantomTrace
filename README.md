@@ -44,7 +44,7 @@ The code for every task in the master spec's build order is written (Core librar
 - Also covered by unit and property tests: the main menu (Quit Cmd-Q, Close Window Cmd-W, Inspect... Cmd-O, File > Inspect Volume) and the drop window that lists mounted volumes with an Inspect button each (Requirement 19).
 - **Not verified:** VoiceOver and Reduce Motion have not been tested. The drop-target path (dragging onto the window or Dock icon) and the drop window's volume list were not named in the owner's report, so treat them as unconfirmed until ticked in `docs/ManualQA.md`. The 100 ms main-actor bound is not measured. Notarization has not been attempted.
 - Several behaviors are provisional and await the owner's confirmation; see [docs/architecture.md](docs/architecture.md#provisional-behaviors) and the known gaps in [docs/SubmissionChecklist.md](docs/SubmissionChecklist.md).
-- Screenshots were captured on 2026-11-13 from the rebuilt app on macOS 27.2.1 against a throwaway disk image (see Screenshots below). No demo video exists yet. The app icon exists (`Packaging/AppIcon.icns`).
+- Screenshots were captured on 2026-11-13 from the rebuilt app on macOS 27.2.1 against a throwaway disk image (see Screenshots below). The demo video is on YouTube: <https://youtu.be/P3He7COqWzA>. The app icon exists (`Packaging/AppIcon.icns`).
 
 ## Screenshots
 Without PhantomTrace, Finder refuses to eject the same volume and names nothing:

@@ -13,7 +13,7 @@
         "sub": "Why can't I eject?",
         "foot": "Kiroween 2026 · Resurrection · Built with Kiro"
       },
-      "narration": "Why won't this drive eject? Meet PhantomTrace.",
+      "narration": "Why won't this drive eject? It's a common problem on macOS with removable drives. Meet PhantomTrace.",
       "targetSec": 3,
       "minSec": 3,
       "callouts": [],
@@ -24,17 +24,17 @@
       "title": "The problem",
       "visual": "still",
       "still": "finder-eject-fails.png",
-      "narration": "Finder says a program is using this drive. It never says which one, or how to free it.",
+      "narration": "The Finder tells you a program is using this drive. It tells you the app name, but not how to free it. That's a problem when you have ten terminal windows open and you don't want to lose work.",
       "targetSec": 8,
       "minSec": 6,
       "callouts": [
         {
-          "text": "Finder names no program",
+          "text": "Finder names the program",
           "atSec": 2.5
         },
         {
           "text": "No way to free the drive",
-          "atSec": 5
+          "atSec": 6.5
         }
       ],
       "record": "No recording needed. Uses docs/screenshots/finder-eject-fails.png (Finder's own failure dialog, Force Eject not used)."
@@ -43,7 +43,7 @@
       "id": "s03-trigger",
       "title": "The trigger",
       "visual": "clip",
-      "narration": "Right-click the stuck drive. Choose Why Can't I Eject, and the ghost appears.",
+      "narration": "Right-click the stuck drive, open the menu item, or load the app. Choose Why Can't I Eject, and the ghost appears.",
       "targetSec": 8,
       "callouts": [
         {
@@ -58,16 +58,16 @@
       "title": "The reveal",
       "visual": "still",
       "still": "phantom-trace.png",
-      "narration": "Press Summon the Phantom Trace. With terminals and agents open, you cannot guess what holds the drive. It names every process: an idle zsh sitting in the volume, and a tail holding a file open.",
+      "narration": "Press Summon the Phantom Trace. With terminals and agents open, you cannot guess what holds the drive. The tool names every process holding onto the drive: an idle shell sitting open on the volume, and a tail holding the file open in this case.",
       "targetSec": 14,
       "callouts": [
         {
-          "text": "tail holds a file open",
-          "atSec": 8
+          "text": "zsh sits in the volume",
+          "atSec": 11.8
         },
         {
-          "text": "zsh sits in the volume",
-          "atSec": 11
+          "text": "tail holds a file open",
+          "atSec": 14.8
         }
       ],
       "record": "Optional live clip. Let the window open, then slowly move the pointer over each row."
@@ -77,7 +77,7 @@
       "title": "Where the look comes from",
       "visual": "still",
       "still": "cannot-put-away.png",
-      "narration": "The look is a ghost from Kiroween past. It carries over from my 2025 entry, West of Haunted House, through the image prompts. The images and all the code are new for this entry.",
+      "narration": "The look is a ghost from Kiroween past. It carries over from my 2025 entry, West of Haunted House, through image prompts. The images and all the code are new for this entry.",
       "targetSec": 11,
       "minSec": 8,
       "callouts": [
@@ -111,7 +111,7 @@
       "id": "s06-egress",
       "title": "Stage 1: Egress Shells",
       "visual": "clip",
-      "narration": "Stage one, Egress Shells. The idle shell goes home, so you keep your work. It is not killed.",
+      "narration": "Stage one, Egress Shells. The idle shell goes home, so you keep your work, and it's not killed.",
       "targetSec": 10,
       "callouts": [
         {
@@ -126,7 +126,7 @@
       "title": "Stage 2: Graceful Request",
       "visual": "still",
       "still": "after-graceful-rescan.png",
-      "narration": "Stage two, Graceful Request. The app is asked to quit, then PhantomTrace scans again. Anything still holding the drive stays on the list.",
+      "narration": "Stage two, Graceful Request. The app is asked to quit. Then PhantomTrace scans again. Anything still holding the drive stays on the list.",
       "targetSec": 9,
       "callouts": [
         {
@@ -141,7 +141,7 @@
       "title": "Stage 3: Banish Locks",
       "visual": "still",
       "still": "banish-confirm.png",
-      "narration": "Stage three is a last resort. It names each process and its I D, and waits for your confirmation. Here, it is not needed.",
+      "narration": "Stage three is the last resort. It names each process and its ID and waits for your confirmation before banishing the locks. Better known as killing the task. In this example, it is not needed.",
       "targetSec": 8,
       "callouts": [
         {
@@ -209,7 +209,7 @@
           }
         ]
       },
-      "narration": "Kiro shaped this build. A spec defined what a protected volume is. Eleven steering files set the safety rules. And hooks block a commit that breaks them.",
+      "narration": "Kiro shaped this build. A spec defined what a protected volume is, eleven steering files set the safety rules, and hooks block a commit that breaks them.",
       "targetSec": 14,
       "callouts": [
         {
@@ -252,7 +252,7 @@
           }
         ]
       },
-      "narration": "A property test tried random paths and found a real bug. The path /private/var/vm slipped past the protected volume check. It is fixed, and the test stays.",
+      "narration": "Here, a property test tried random paths and found a real bug. The private path slipped past the protected volume check. It is fixed, and the test stays on.",
       "targetSec": 12,
       "callouts": [
         {
@@ -298,7 +298,7 @@
           }
         ]
       },
-      "narration": "I'm Iolaire McFadden. After twenty five years in commercial real estate data, I retired in 2024, and now I build apps with AI coding tools. PhantomTrace is my fifth hackathon entry.",
+      "narration": "I'm Iolaire McFadden. After twenty five years in commercial real estate data, I retired in 2024, and now I build apps with AI coding tools like Kiro. PhantomTrace is my fifth hackathon entry.",
       "targetSec": 12,
       "minSec": 8,
       "callouts": [],
@@ -313,7 +313,7 @@
         "sub": "Resurrecting \"What's Keeping Me?\" for modern macOS",
         "foot": "Kiroween 2026 · Resurrection · Built with Kiro"
       },
-      "narration": "PhantomTrace resurrects the classic What's Keeping Me idea for modern macOS. Local only, no network, nothing hidden.",
+      "narration": "PhantomTrace resurrects the classic What's Keeping Me app idea for modern macOS. Local only, no network, and nothing hidden. Safe ejecting, PhantomTrace.",
       "targetSec": 8,
       "callouts": [],
       "record": "No recording needed."

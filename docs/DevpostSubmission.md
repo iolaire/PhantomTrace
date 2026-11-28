@@ -75,7 +75,7 @@ Note: the app is ad-hoc signed and not notarized, so build it from source. A dow
 ## Links to fill in
 
 - GitHub: https://github.com/iolaire/PhantomTrace
-- Demo video (YouTube, public, under 3 minutes): TODO
+- Demo video (YouTube, public, under 3 minutes): https://youtu.be/P3He7COqWzA
 - Blog post (Bonus Blog Prize): TODO
 - Social post starting `#KiroweenHackathon26` (Social Blitz): TODO
 
