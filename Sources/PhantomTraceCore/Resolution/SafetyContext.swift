@@ -29,4 +29,16 @@ public struct SafetyContext: Equatable, Sendable {
         self.confirmedDaemons = confirmedDaemons
         self.determinationMilliseconds = determinationMilliseconds
     }
+
+    /// The same facts with a freshly read owner.
+    public func withOwnerUserID(_ ownerUserID: UInt32?) -> SafetyContext {
+        SafetyContext(
+            processName: processName,
+            role: role,
+            ownerUserID: ownerUserID,
+            authorizedIdentities: authorizedIdentities,
+            confirmedDaemons: confirmedDaemons,
+            determinationMilliseconds: determinationMilliseconds
+        )
+    }
 }

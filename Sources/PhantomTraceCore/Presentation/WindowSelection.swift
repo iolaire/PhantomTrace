@@ -32,8 +32,8 @@ public func selectWindow(
         switch error {
         case .notAMountPoint, .protectedVolume:
             return nil  // resolve failure: alert only, no lock window (Requirement 2)
-        case .lsofUnavailable, .lsofTimedOut, .commandTimedOut, .commandLaunchFailed, .permissionDenied,
-             .processIdentityChanged, .safetyDenied, .unmountBusy, .unmountFailed, .cancelled:
+        case .lsofUnavailable, .lsofTimedOut, .commandTimedOut, .commandLaunchFailed, .commandOutputTooLarge,
+             .permissionDenied, .processIdentityChanged, .safetyDenied, .unmountBusy, .unmountFailed, .cancelled:
             return .phantomTrace
         }
     case .scanning, .parsed, .classified:

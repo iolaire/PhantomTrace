@@ -40,7 +40,8 @@ public struct LockClassifier: LockClassifying {
     // MARK: - Role
 
     private func role(for command: String, details: ProcessDetails?) -> ProcessRole {
-        if Self.daemonAllowlist.contains(command) {
+        // The name comes from the process itself, so it only counts when the executable is a system one.
+        if Self.daemonAllowlist.contains(command), Self.isSystemExecutable(details?.executablePath) {
             return .systemDaemon
         }
         if Self.shellSet.contains(command), let details,
@@ -57,6 +58,14 @@ public struct LockClassifier: LockClassifying {
             return .userApplication
         }
         return .unknown
+    }
+
+    /// True for an executable under `/System` or `/usr`, matched by whole path components. Unknown is false.
+    static func isSystemExecutable(_ executable: URL?) -> Bool {
+        guard let executable else { return false }
+        let parts = executable.pathComponents
+        guard parts.count > 2, parts[0] == "/" else { return false }
+        return parts[1] == "System" || parts[1] == "usr"
     }
 
     private static func isInsideAppBundle(_ executable: URL) -> Bool {

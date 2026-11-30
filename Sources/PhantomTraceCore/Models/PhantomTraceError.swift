@@ -10,6 +10,8 @@ public enum PhantomTraceError: Error, Equatable, Sendable {
     case commandTimedOut(command: String, seconds: Double)
     /// A non-lsof subprocess could not be launched. `command` is the executable path.
     case commandLaunchFailed(command: String)
+    /// A subprocess wrote more output than the runner accepts. The child was stopped and its output discarded.
+    case commandOutputTooLarge(command: String)
     case permissionDenied(pid: UInt32)
     case processIdentityChanged(pid: UInt32)
     /// `SafetyPolicy` denied the action when the pipeline re-checked it right before sending.

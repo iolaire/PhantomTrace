@@ -51,23 +51,41 @@ struct LockClassifierRoleTests {
 
     // MARK: - Daemon allowlist (5.3)
 
+    private static let systemPath = "/System/Library/Frameworks/CoreServices.framework/mds"
+
     @Test(arguments: LockClassifier.daemonAllowlist.sorted())
     func everyAllowlistedDaemonIsSystemDaemon(name: String) {
-        #expect(Self.classify(command: name, details: Self.details())?.role == .systemDaemon)
+        let system = Self.details(executable: Self.systemPath)
+        #expect(Self.classify(command: name, details: system)?.role == .systemDaemon)
     }
 
     @Test(arguments: LockClassifier.daemonAllowlist.sorted())
     func allowlistedDaemonStaysSystemDaemonWithTerminalAndForegroundGroup(name: String) {
-        let busy = Self.details(terminal: "/dev/ttys001", group: 700, foreground: 700)
+        let busy = Self.details(terminal: "/dev/ttys001", group: 700, foreground: 700, executable: Self.systemPath)
         #expect(Self.classify(command: name, details: busy)?.role == .systemDaemon)
     }
 
-    @Test func allowlistedDaemonIsSystemDaemonEvenWhenProcessDetailsAreMissing() {
-        #expect(Self.classify(command: "mds", details: nil)?.role == .systemDaemon)
+    @Test func allowlistedNameWithoutKnownExecutableIsNotSystemDaemon() {
+        #expect(Self.classify(command: "mds", details: nil)?.role == .unknown)
+        #expect(Self.classify(command: "mds", details: Self.details())?.role == .unknown)
+    }
+
+    @Test(arguments: [
+        "/Users/me/bin/mds", "/Applications/Evil.app/Contents/MacOS/mds", "/Volumes/A/mds",
+        "/tmp/System/mds", "/usr", "/Systemx/mds"
+    ])
+    func allowlistedNameFromANonSystemPathIsNotSystemDaemon(path: String) {
+        #expect(Self.classify(command: "mds", details: Self.details(executable: path))?.role != .systemDaemon)
+    }
+
+    @Test(arguments: ["/usr/libexec/mds", "/System/Library/CoreServices/mds"])
+    func allowlistedNameFromASystemPathIsSystemDaemon(path: String) {
+        #expect(Self.classify(command: "mds", details: Self.details(executable: path))?.role == .systemDaemon)
     }
 
     @Test func daemonNameMatchIsExactNotPrefix() {
-        #expect(Self.classify(command: "mds_extra", details: Self.details())?.role == .unknown)
+        let system = Self.details(executable: Self.systemPath)
+        #expect(Self.classify(command: "mds_extra", details: system)?.role == .unknown)
     }
 
     // MARK: - Shells (5.4)

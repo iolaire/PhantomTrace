@@ -130,6 +130,8 @@ public struct InspectCommand: Sendable {
             return "\(command) timed out after \(Int(seconds)) seconds"
         case let .commandLaunchFailed(command):
             return "could not launch \(command)"
+        case let .commandOutputTooLarge(command):
+            return "\(command) produced more output than PhantomTrace accepts"
         case .cancelled:
             return "cancelled"
         case .permissionDenied, .processIdentityChanged, .safetyDenied, .unmountBusy, .unmountFailed:

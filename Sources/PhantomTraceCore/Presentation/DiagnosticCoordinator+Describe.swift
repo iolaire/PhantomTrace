@@ -17,6 +17,7 @@ extension DiagnosticCoordinator {
         case .commandTimedOut(let command, let seconds):
             return "\(command) did not finish within \(Int(seconds)) seconds."
         case .commandLaunchFailed(let command): return "\(command) could not be started."
+        case .commandOutputTooLarge(let command): return "\(command) produced more output than PhantomTrace accepts."
         case .permissionDenied, .processIdentityChanged, .safetyDenied, .unmountBusy, .unmountFailed, .cancelled:
             return describeOperation(error)
         }
@@ -32,7 +33,7 @@ extension DiagnosticCoordinator {
         case .unmountFailed(let code): return "the unmount failed (code \(code))."
         case .cancelled: return "the operation was cancelled before it finished."
         case .notAMountPoint, .protectedVolume, .lsofUnavailable, .lsofTimedOut, .commandTimedOut,
-             .commandLaunchFailed:
+             .commandLaunchFailed, .commandOutputTooLarge:
             return ""  // handled by `describe`, which never forwards these
         }
     }

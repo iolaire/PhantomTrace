@@ -157,12 +157,14 @@ public actor ResolutionPipeline: StageRunning {
     ) async -> ActionResult {
         guard let target = action.target else { return .skipped }
         // Requirements 8.7, 9.6: identity is checked right before anything is sent.
-        guard identityHolds(target, expectedName: stage == .banishLocks ? names[target] : nil) else {
+        guard let details = verifiedDetails(target, expectedName: stage == .banishLocks ? names[target] : nil) else {
             return .failure(.processIdentityChanged(pid: target.pid))
         }
         // Requirement 6.7: ask the policy again right before sending, so the attempt history it checks
         // for a SIGKILL is the one at send time and not only the one at plan time.
-        guard let context = contexts[target] else { return .failure(.safetyDenied(.undeterminableState)) }
+        guard let planned = contexts[target] else { return .failure(.safetyDenied(.undeterminableState)) }
+        // The owner is read again here, so a process whose owner changed since the scan is judged as it is now.
+        let context = planned.withOwnerUserID(details.ownerUserID)
         if case .deny(let denial) = await policy.evaluate(action, context: context) {
             return .failure(.safetyDenied(denial))
         }
@@ -210,13 +212,15 @@ public actor ResolutionPipeline: StageRunning {
         }
     }
 
-    private func identityHolds(_ target: ProcessIdentity, expectedName: String?) -> Bool {
+    /// The current details of `target`, or nil when it is gone, has another identity, or (with an expected
+    /// name) runs a different executable.
+    private func verifiedDetails(_ target: ProcessIdentity, expectedName: String?) -> ProcessDetails? {
         guard let details = inspector.inspect(pid: Int32(truncatingIfNeeded: target.pid)),
-              details.identity == target else { return false }
-        guard let expectedName, let path = details.executablePath else { return true }
+              details.identity == target else { return nil }
+        guard let expectedName, let path = details.executablePath else { return details }
         let actual = path.lastPathComponent
         // lsof truncates command names, so either side may be a prefix of the other.
-        return actual.hasPrefix(expectedName) || expectedName.hasPrefix(actual)
+        return actual.hasPrefix(expectedName) || expectedName.hasPrefix(actual) ? details : nil
     }
 
     private func ownerIDs(for locks: [LockRecord]) -> [UInt32: UInt32] {

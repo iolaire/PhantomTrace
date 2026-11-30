@@ -43,6 +43,23 @@ import Testing
         }
     }
 
+    @Test func runnerStopsAChildThatExceedsTheOutputLimitAndDiscardsItsOutput() async {
+        let limited = LiveProcessRunner(maximumOutputBytes: 100_000)
+        await #expect(throws: PhantomTraceError.commandOutputTooLarge(command: "/usr/bin/yes")) {
+            _ = try await limited.run(executable: URL(fileURLWithPath: "/usr/bin/yes"), arguments: [], timeout: 10)
+        }
+    }
+
+    @Test func runnerAcceptsOutputExactlyAtTheLimit() async throws {
+        let limited = LiveProcessRunner(maximumOutputBytes: 1000)
+        let output = try await limited.run(
+            executable: URL(fileURLWithPath: "/usr/bin/head"),
+            arguments: ["-c", "1000", "/dev/zero"],
+            timeout: 10
+        )
+        #expect(output.standardOutput.count == 1000)
+    }
+
     @Test func runnerDrainsOutputLargerThanThePipeBuffer() async throws {
         let output = try await runner.run(
             executable: URL(fileURLWithPath: "/usr/bin/head"),

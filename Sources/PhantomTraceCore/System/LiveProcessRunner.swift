@@ -14,7 +14,15 @@ public struct LiveProcessRunner: ProcessRunning {
     /// Time a child gets to exit after SIGTERM before SIGKILL.
     private static let terminationGrace: TimeInterval = 1
 
-    public init() {}
+    /// Largest combined stdout and stderr a child may produce. Matches the parser's specified input size
+    /// (Requirement 4.1), so a runaway child cannot exhaust memory before its timeout.
+    public static let defaultMaximumOutputBytes = LsofParser.maximumSpecifiedInputSize
+
+    private let maximumOutputBytes: Int
+
+    public init(maximumOutputBytes: Int = LiveProcessRunner.defaultMaximumOutputBytes) {
+        self.maximumOutputBytes = max(maximumOutputBytes, 0)
+    }
 
     /// Runs with the 10 s default timeout.
     public func run(executable: URL, arguments: [String]) async throws -> ProcessOutput {
@@ -24,7 +32,7 @@ public struct LiveProcessRunner: ProcessRunning {
     public func run(executable: URL, arguments: [String], timeout: TimeInterval) async throws -> ProcessOutput {
         let command = executable.path
         let isLsof = executable.lastPathComponent == "lsof"
-        let capture = ProcessCapture()
+        let capture = ProcessCapture(limit: maximumOutputBytes)
         let process = Process()
         process.executableURL = executable
         process.arguments = arguments
@@ -67,6 +75,9 @@ public struct LiveProcessRunner: ProcessRunning {
             throw isLsof
                 ? PhantomTraceError.lsofTimedOut(seconds: timeout)
                 : PhantomTraceError.commandTimedOut(command: command, seconds: timeout)
+        case .outputTooLarge:
+            await Self.terminateAndReap(process)
+            throw PhantomTraceError.commandOutputTooLarge(command: command)
         case .cancelled:
             await Self.terminateAndReap(process)
             throw CancellationError()
@@ -80,7 +91,10 @@ public struct LiveProcessRunner: ProcessRunning {
                 handle.readabilityHandler = nil
                 capture.endOfStream()
             } else {
-                capture.append(data, isStandardOutput: isStandardOutput)
+                if !capture.append(data, isStandardOutput: isStandardOutput) {
+                    handle.readabilityHandler = nil
+                    capture.finish(.outputTooLarge)
+                }
             }
         }
     }
@@ -111,6 +125,7 @@ public struct LiveProcessRunner: ProcessRunning {
 private enum ProcessOutcome: Sendable {
     case finished(ProcessOutput)
     case timedOut
+    case outputTooLarge
     case cancelled
 }
 
@@ -127,14 +142,27 @@ private final class ProcessCapture: Sendable {
     }
 
     private let state = Mutex(State())
+    private let limit: Int
 
-    func append(_ data: Data, isStandardOutput: Bool) {
+    init(limit: Int) {
+        self.limit = limit
+    }
+
+    /// Stores the bytes and returns true, or returns false (and drops everything stored) once the combined
+    /// size would pass the limit.
+    func append(_ data: Data, isStandardOutput: Bool) -> Bool {
         state.withLock { current in
+            guard current.standardOutput.count + current.standardError.count + data.count <= limit else {
+                current.standardOutput = Data()
+                current.standardError = Data()
+                return false
+            }
             if isStandardOutput {
                 current.standardOutput.append(data)
             } else {
                 current.standardError.append(data)
             }
+            return true
         }
     }
 

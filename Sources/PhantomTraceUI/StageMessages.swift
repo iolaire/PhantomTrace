@@ -41,6 +41,8 @@ enum StageMessages {
             return "\(URL(fileURLWithPath: command).lastPathComponent) timed out after \(Int(seconds)) s"
         case .commandLaunchFailed(let command):
             return "\(URL(fileURLWithPath: command).lastPathComponent) could not be started"
+        case .commandOutputTooLarge(let command):
+            return "\(URL(fileURLWithPath: command).lastPathComponent) produced too much output"
         case .permissionDenied, .processIdentityChanged, .safetyDenied, .unmountBusy, .unmountFailed, .cancelled:
             return describeOperation(error)
         }
@@ -56,7 +58,7 @@ enum StageMessages {
         case .unmountFailed(let code): return "unmount failed (code \(code))"
         case .cancelled: return "cancelled before it finished"
         case .notAMountPoint, .protectedVolume, .lsofUnavailable, .lsofTimedOut, .commandTimedOut,
-             .commandLaunchFailed:
+             .commandLaunchFailed, .commandOutputTooLarge:
             return ""  // handled by `describe`, which never forwards these
         }
     }

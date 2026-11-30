@@ -23,6 +23,22 @@ struct ResolutionPipelineSafetyRecheckTests {
         #expect(outcome.failed.map(\.error) == [.safetyDenied(.noPriorGracefulAttempt)])
     }
 
+    @Test func signalIsRefusedWhenTheProcessOwnerChangedAfterPlanning() async throws {
+        let rig = Fixtures.rig(locks: [Fixtures.lock(100)])
+        let plan = try await rig.pipeline.plan(.gracefulRequest, on: Fixtures.volume, confirmedDaemons: [])
+        #expect(plan.actions.map(\.kind) == [.sendSIGTERM])
+        rig.inspector.setDetails(
+            ProcessDetails(
+                identity: Fixtures.identity(100), ownerUserID: 0, terminalDevice: nil,
+                processGroupID: 1, foregroundProcessGroupID: nil, currentDirectory: nil
+            ),
+            forPID: 100
+        )
+        let outcome = try await rig.pipeline.execute(plan, on: Fixtures.volume)
+        #expect(rig.signals.calls.isEmpty)
+        #expect(outcome.failed.map(\.error) == [.safetyDenied(.ownedByOtherUser)])
+    }
+
     @Test func approvedActionStillRunsWhenTheRecheckAllowsIt() async throws {
         let rig = Fixtures.rig(locks: [Fixtures.lock(100)])
         await rig.history.recordGracefulAttempt(for: Fixtures.identity(100))

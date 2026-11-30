@@ -44,6 +44,7 @@ struct StageMessagesTests {
         let errors: [PhantomTraceError] = [
             .notAMountPoint(url), .protectedVolume(url), .lsofUnavailable, .lsofTimedOut(seconds: 15),
             .commandTimedOut(command: "/bin/x", seconds: 1), .commandLaunchFailed(command: "/bin/x"),
+            .commandOutputTooLarge(command: "/bin/x"),
             .permissionDenied(pid: 1), .processIdentityChanged(pid: 1), .unmountBusy, .unmountFailed(code: 5),
             .cancelled
         ]

@@ -33,7 +33,10 @@ struct LockClassifierPropertyTests {
                 path: insidePath(pathSelector),
                 command: names[allowlistSelector % names.count]
             )
-            #expect(makeClassifier().classify(raw, volume: volume)?.role == .systemDaemon)
+            let system = makeClassifier(executable: "/System/Library/CoreServices/daemon")
+            let user = makeClassifier(executable: "/Users/me/daemon")
+            #expect(system.classify(raw, volume: volume)?.role == .systemDaemon)
+            #expect(user.classify(raw, volume: volume)?.role != .systemDaemon)
         }
     }
 
@@ -87,8 +90,23 @@ private let descriptors = ["cwd", "txt", "3r", "12u", "rtd", "255w"]
 private let components = ["x", "dir", "file.txt", "a b", "\u{00E9}t\u{00E9}", "..hidden"]
 private let commands = ["cat", "zsh", "Finder", "node", "mds", "unknown-tool"]
 
-private func makeClassifier() -> LockClassifier {
-    LockClassifier(fileSystem: MockFileSystemProbe(), processes: MockProcessInspector())
+private func makeClassifier(executable: String? = nil) -> LockClassifier {
+    let inspector = MockProcessInspector()
+    if let executable {
+        inspector.setDetails(
+            ProcessDetails(
+                identity: ProcessIdentity(pid: 100, startTime: Date(timeIntervalSince1970: 1_700_000_000)),
+                ownerUserID: 501,
+                terminalDevice: nil,
+                processGroupID: 100,
+                foregroundProcessGroupID: nil,
+                currentDirectory: nil,
+                executablePath: URL(fileURLWithPath: executable)
+            ),
+            forPID: 100
+        )
+    }
+    return LockClassifier(fileSystem: MockFileSystemProbe(), processes: inspector)
 }
 
 private func makeRaw(descriptor: String, path: String, command: String) -> RawLsofRecord {
