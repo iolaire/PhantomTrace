@@ -31,8 +31,8 @@ Category: **Resurrection**. Bonus categories to pursue: Best Demo, Bonus Blog Pr
 
 - [ ] Best Demo: top 10% overall and top Presentation score. Needs an end-to-end demo that is clear and memorable.
 - [ ] Best Ghost of Kiroween Past: on the Submission Form, confirm registration for Kiroween 2025 (Rules.md). The video mentions the carry-over in narration (`s04b-heritage`); the README and Assets.md disclose it.
-- [ ] Bonus Blog Prize: public post on a third-party blog platform, published during the Submission Period, stating it was written as part of the Kiroween 2026 hackathon. Submit the URL.
-- [ ] Social Blitz: post starting with `#KiroweenHackathon26`, with the favorite thing about Kiro and how it changed the approach to development. Submit the link.
+- [x] Bonus Blog Prize: public post on a third-party blog platform, published during the Submission Period, stating it was written as part of the Kiroween 2026 hackathon. Submit the URL. Published on DEV: <https://dev.to/iolaire/why-cant-i-eject-this-drive-finder-knows-and-it-will-not-say-1jhe>. It is public and opens with the hackathon statement; confirm the publish date is inside the Submission Period.
+- [ ] Social Blitz: post starting with `#KiroweenHackathon26`, with the favorite thing about Kiro and how it changed the approach to development. Submit the link. Posted on LinkedIn: <https://lnkd.in/p/epfKk2b7>. Not ticked yet: LinkedIn needs a login, so the text (starts with `#KiroweenHackathon26`, names the favorite Kiro feature) and public visibility were not checked.
 
 ## Judging criteria map (each worth 20%)
 

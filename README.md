@@ -31,6 +31,40 @@ PhantomTrace shows what is blocking the volume and tells these cases apart:
   3. Banish Locks: send a targeted `SIGKILL` to hung daemons or orphan workers.
   4. Clean Handoff: unmount through `DiskArbitration.framework` or `/usr/sbin/diskutil unmount` once no locks remain.
 
+The usage flow, from a failed eject to a safe one:
+
+```mermaid
+flowchart LR
+    A["Finder: eject fails<br/>'one or more programs may be using it'"] --> B["Right-click the volume:<br/>Why Can't I Eject?"]
+    B --> C["phantomtrace://inspect?path=..."]
+    C --> D["Scan with lsof"]
+    D --> E["Lock list: process, pid,<br/>user, category, file"]
+    E --> F{"Locks found?"}
+    F -- "Yes: pick a stage" --> G["Resolution pipeline"]
+    G --> D
+    F -- "No" --> H["Safe eject"]
+```
+
+Each pipeline stage is opt-in. PhantomTrace shows the plan first, then runs only the stage you chose, then rescans before it offers the next step. The user must confirm Banish Locks and the unmount. A busy volume goes back to the lock list.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Blocked: scan finds locks
+    Blocked --> EgressShells: user picks stage 1
+    Blocked --> GracefulRequest: user picks stage 2
+    Blocked --> BanishLocks: user picks stage 3 and confirms
+    EgressShells --> Rescan
+    GracefulRequest --> Rescan
+    BanishLocks --> Rescan
+    Rescan --> Blocked: locks remain
+    Rescan --> CleanHandoff: zero locks
+    CleanHandoff --> Released: user confirms, unmount succeeds
+    CleanHandoff --> Blocked: volume busy
+    Released --> [*]
+```
+
+Every action passes through `SafetyPolicy.evaluate` first. It never signals protected processes (`launchd`, `Finder`, `WindowServer` and similar) and never scans protected volumes. It sends `SIGKILL` only after a recorded quit or `SIGTERM`, except for a daemon the user confirms.
+
 ## Visual direction
 
 Platinum Retro Gothic: a System 7 / Mac OS 9 platinum alert window (pinstripe title bars, Monaco/Chicago typography, 1px beveled frames) haunted by an original, Kiro-inspired ghost mascot. It resurrects classic single-purpose Mac diagnostic tools, such as *Put Away* inspectors and *What's Keeping Me?*, for the modern Darwin APFS kernel.
@@ -173,6 +207,9 @@ Iolaire McFadden spent 25 years in commercial real estate data (Director of Data
 - [Submission checklist](docs/SubmissionChecklist.md)
 - [Demo script](docs/demo-script.md)
 - [Devpost text draft](docs/DevpostSubmission.md)
+- Demo video: <https://youtu.be/P3He7COqWzA>
+- Blog post: <https://dev.to/iolaire/why-cant-i-eject-this-drive-finder-knows-and-it-will-not-say-1jhe>
+- Social post: <https://lnkd.in/p/epfKk2b7>
 - Pre-existing code: none. The project was created during the Submission Period.
 - Prior work disclosure: the only carry-over from the owner's 2025 Kiroween entry, West of Haunted House, is the look and feel, carried over through the image prompts (dark-fantasy woodcut pen-and-ink with crosshatching), including the prompts behind the diagnostic portal, the shackled volume with padlocks, and the shattered chains and portcullis. Those prompts were run fresh on Google Gemini to generate new images for this project. The images and all the code are new for this entry. No West of Haunted House code, image files, or other assets are in this repository. See [docs/Assets.md](docs/Assets.md).
 - Runtime dependencies: none. swift-property-based and SwiftLint are development tools only.
