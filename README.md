@@ -107,6 +107,24 @@ The button clicks were sent by script under macOS Accessibility permission that 
 
 PhantomTrace is **macOS only**. The code builds with a deployment target of **macOS 15.0 (Sequoia) or later** and is **tested only on macOS 27.2.1 (build 26B131)**. Other macOS versions from 15.0 up are best effort and untested; versions older than 15.0 do not build. It is not supported on Linux, Windows, or iOS.
 
+## Try it (judges: start here)
+The submission branch is `KiroweenHackathon26` (same content as `main` at submission). You need a Mac with the Command Line Tools (`xcode-select --install`). Use the throwaway disk image below, never a real backup drive.
+```
+git clone --branch KiroweenHackathon26 https://github.com/iolaire/PhantomTrace.git
+cd PhantomTrace
+swift test
+Scripts/make-app.sh
+Scripts/demo/setup-demo.sh
+open build/PhantomTrace.app
+```
+1. `swift test` runs the unit and property tests (no disk or process is touched).
+2. `Scripts/make-app.sh` builds and signs `build/PhantomTrace.app` (ad-hoc, so build it yourself; see Gatekeeper below).
+3. `Scripts/demo/setup-demo.sh` creates a 20 MB disk image named `PhantomDemo`, holds a file open on it, and opens a Terminal window sitting in it. In Finder, try to eject `PhantomDemo`; Finder refuses.
+4. In the PhantomTrace drop window, pick `PhantomDemo` in the list and choose Inspect. It lists the holding processes and files. Then run the stages in order: Egress Shells, Graceful Request, Banish Locks (needs your confirmation), and Eject.
+5. Optional: install the Finder Quick Action with `Scripts/install-quick-action.sh`, enable it as described under Finder Quick Action, and right-click the drive.
+6. Read-only check without the app: `swift run phantomtrace /Volumes/PhantomDemo`.
+7. Clean up with `Scripts/demo/teardown-demo.sh`. It stops only the helpers it started, detaches the image without force, and deletes it.
+Quit anything else holding `PhantomDemo` yourself if teardown reports it is busy. Only macOS 27.2.1 is tested; see Platform.
 ## Build
 
 Only the Command Line Tools are needed. There is no Xcode project, and `xcodebuild`, `actool`, and Interface Builder are not used.
